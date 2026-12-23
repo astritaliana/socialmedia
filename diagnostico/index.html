@@ -28,7 +28,7 @@ header a:last-child{color:var(--soft);text-underline-offset:4px}
 .intro{grid-area:intro}.resto{grid-area:resto}.zona{grid-area:form}
 h1{font-weight:600;font-size:clamp(38px,4.7vw,60px);line-height:1.04;letter-spacing:-.035em}
 h1 em{font-family:var(--serif);font-weight:400;color:var(--accent);letter-spacing:-.01em}
-.intro p{margin-top:22px;font-size:18px;color:var(--soft);max-width:520px}
+.intro>p{margin-top:22px;font-size:18px;color:var(--soft);max-width:520px}
 .muestra{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px;font-size:15px;max-width:520px}
 .muestra small{display:block;color:var(--mute);font-size:13px;margin-bottom:12px}
 .muestra h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
@@ -49,13 +49,15 @@ form .check input{flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;padding:0;
 .btn{background:#b94a33;color:#fff;border:0;border-radius:999px;padding:17px 26px;font:500 16px var(--sans);cursor:pointer;transition:background .2s}
 .btn:hover{background:#a23f2a}.btn:disabled{opacity:.7;cursor:progress}
 :focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:8px}
+form select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%235f574f' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px}
+.sin{text-align:center;font-size:14px;color:var(--soft)}
 .legal{font-size:13px;line-height:1.55;color:var(--mute)}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .gracias{outline:none;padding:44px 34px}.gracias h3{font-size:28px;font-weight:600;letter-spacing:-.02em}
 footer{border-top:1px solid var(--line);padding:26px 0 36px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media (max-width:940px){.grid{grid-template-columns:1fr;grid-template-areas:"intro" "form" "resto";gap:30px;padding-top:18px;padding-bottom:64px}.muestra,.quien,.intro p{max-width:none}}
-@media (max-width:520px){.wrap{padding-left:18px;padding-right:18px}form{padding:22px 18px}.row{grid-template-columns:1fr}header a:last-child{font-size:14px}.intro p{margin-top:16px;font-size:17px}}
+@media (max-width:940px){.grid{grid-template-columns:1fr;grid-template-areas:"intro" "form" "resto";gap:30px;padding-top:18px;padding-bottom:64px}.muestra,.quien,.intro>p{max-width:none}}
+@media (max-width:520px){.wrap{padding-left:18px;padding-right:18px}form{padding:22px 18px}.row{grid-template-columns:1fr}header a:last-child{font-size:14px}.intro>p{margin-top:16px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -63,7 +65,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <main class="wrap grid">
   <div class="intro">
     <h1>Tu diagnóstico gratis, <em>hoy en tu correo.</em></h1>
-    <p>Buscamos tu negocio como lo haría un cliente: en Google, en tu web y en tus redes. Te escribimos con tres cambios concretos, empezando por el que más falta hace.</p>
+    <p>Buscamos tu negocio como lo haría un cliente: en Google, en tu web y en tus redes. Te escribimos con tres cambios concretos, empezando por el que más falta hace. Después no te escribimos más, salvo que nos contestes o marques la casilla de consejos.</p>
+    <div class="quien"><img src="/media/astrid.jpg" alt="Astrid Di Santi" width="68" height="68"><p><b>Soy Astrid.</b> El diagnóstico lo hace nuestra IA de forma automática, con lo que se ve de tu negocio en internet. Si quieres comentarlo, la llamada es conmigo: 15 minutos y sin compromiso.</p></div>
   </div>
   <div class="zona">
       <form id="form" data-diagnostico="diagnostico" novalidate>
@@ -86,17 +89,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <label class="check"><input type="checkbox" name="publicidad"><span>Quiero recibir también consejos y ofertas por correo. Es opcional y me puedo dar de baja cuando quiera.</span></label>
         <p class="aviso" data-aviso role="alert" hidden></p>
         <button class="btn acc" type="submit">Pedir mi diagnóstico gratis</button>
-        <p class="legal">Responsable: Astrid Di Santi. Usamos tus datos para preparar el diagnóstico y enviártelo. Puedes pedir que los borremos en <a href="mailto:socialmedia@astriddisanti.com">socialmedia@astriddisanti.com</a>. Más detalles en la <a href="/privacidad.html">política de privacidad</a>.</p>
+        <p class="sin">No te pedimos teléfono ni tarjeta.</p>
+        <p class="legal">Responsable: Astrid Di Santi. Usamos tus datos para preparar el diagnóstico y enviártelo y, si marcas la casilla, para mandarte consejos y ofertas. Puedes pedir que los borremos en <a href="mailto:socialmedia@astriddisanti.com">socialmedia@astriddisanti.com</a>. Más detalles en la <a href="/privacidad.html">política de privacidad</a>.</p>
       </form>
   </div>
   <div class="resto">
     <div class="muestra">
-      <small>Un trozo de ejemplo, con un negocio inventado</small>
+      <small>Así es una de las tres mejoras (negocio inventado)</small>
       <h2>1. Tu horario de Google no coincide con el de tu web</h2>
       <p>En Google pone que cierras a las 18:00 y en tu web, a las 20:00. Quien te busque a las siete pensará que ya no llega.</p>
       <p>Se cambia en cinco minutos desde tu ficha de Google. Te explicamos dónde.</p>
     </div>
-    <div class="quien"><img src="/media/astrid.jpg" alt="Astrid Di Santi" width="68" height="68"><p><b>Soy Astrid.</b> El diagnóstico lo prepara mi equipo con ayuda de IA, solo con lo que se ve de ti en internet. Si después quieres comentarlo, la llamada es conmigo: 15 minutos y sin compromiso.</p></div>
   </div>
 </main>
 <footer><div class="wrap"><span>© 2026 Di Santi Social Media &amp; IA</span><span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a></span></div></footer>

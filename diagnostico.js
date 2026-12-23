@@ -66,9 +66,9 @@
       const h = document.createElement("h3");
       h.textContent = `Recibido, ${d.nombre.split(" ")[0]}.`;
       const p1 = document.createElement("p");
-      p1.textContent = `Vamos a mirar ${d.negocio} y te escribimos a ${d.email}.`;
+      p1.textContent = `Vamos a mirar ${d.negocio} y te escribimos hoy a ${d.email}. Si es casi medianoche, puede llegarte de madrugada.`;
       const p2 = document.createElement("p");
-      p2.textContent = `El correo sale de ${EMAIL}. Si no lo ves hoy, mira en la carpeta de spam.`;
+      p2.textContent = `El correo sale de ${EMAIL}. Si mañana no lo tienes, mira en spam o escríbenos.`;
       caja.append(h, p1, p2);
       form.replaceWith(caja);
       caja.focus();

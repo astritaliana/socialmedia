@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Di Santi Social Media & IA · Redes, webs e IA para pequeños negocios</title>
-<meta name="claude:search" content="Web de una agencia de redes sociales, páginas web e inteligencia artificial para pequeños negocios. Portada con tablero animado de tareas, historia de la fundadora, selector de problemas, calculadora de horas ahorradas, precios con descuento de socio fundador, preguntas frecuentes y formulario de contacto por WhatsApp. Estilo cálido en crema, negro y terracota.">
+<meta name="claude:search" content="Web de una agencia de redes sociales, páginas web e inteligencia artificial para pequeños negocios. Portada con tablero animado de tareas, historia de la fundadora, selector de problemas, calculadora de horas ahorradas, precios con descuento de socio fundador, preguntas frecuentes y formulario para pedir el diagnóstico gratis. Estilo cálido en crema, negro y terracota.">
 <meta name="description" content="Gestión de redes sociales, páginas web, ficha de Google y asistentes con IA para pequeños negocios y autónomos. Sin permanencia, precios claros y diagnóstico gratis. España y Latinoamérica.">
 <link rel="canonical" href="https://socialmedia.astriddisanti.com/">
 <meta property="og:type" content="website">
@@ -256,7 +256,7 @@ form label{font-size:13px;font-weight:500;color:var(--soft);display:grid;gap:6px
 form input,form select,form textarea{font:400 16px var(--sans);padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--accent)}
 form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-form .legal{font-size:12.5px;color:var(--mute);line-height:1.5}
+form .legal{font-size:12.5px;color:#6f675f;line-height:1.5}
 form .btn{justify-content:center}
 form .btn:disabled{opacity:.7;cursor:progress}
 form [aria-invalid=true]{border-color:#b3261e}
@@ -264,6 +264,11 @@ form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-he
 form .check input{flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;padding:0;accent-color:var(--accent)}
 form .aviso{color:#b3261e;font-size:14px;font-weight:500;line-height:1.5}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wa[hidden],.foot a[hidden]{display:none}
+form select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%235f574f' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px}
+form .btn.acc{background:#b94a33}
+form .btn.acc:hover{background:#a23f2a}
+form .sin{text-align:center;font-size:13.5px;color:var(--soft)}
 .gracias{background:#fff;color:var(--ink);border-radius:28px;padding:40px 32px;display:grid;gap:12px;outline:none}
 .or{display:flex;gap:10px;align-items:center;justify-content:center;font-size:14px;color:var(--mute)}
 
@@ -563,7 +568,7 @@ footer{padding:70px 0 40px;font-size:14px;color:var(--soft)}
       <details><summary>¿La IA va a hablar con mis clientes como un robot?</summary><div class="a">No. La entrenamos con tu forma de hablar y tus respuestas reales, y siempre deja paso a una persona cuando hace falta. Tú decides qué contesta sola y qué no.</div></details>
       <details><summary>¿Necesito saber de tecnología?</summary><div class="a">Nada. Te lo explicamos todo en palabras sencillas y te dejamos la parte técnica resuelta. Si quieres aprender, también te enseñamos.</div></details>
       <details><summary>¿Cuánto tardáis en empezar?</summary><div class="a">El diagnóstico te llega el mismo día. El Pack Arranque, en 7 días desde que nos pasas la información. Las redes, la semana siguiente a la reunión de inicio.</div></details>
-      <details><summary>¿Qué incluye el diagnóstico gratis?</summary><div class="a">Revisamos tu ficha de Google, tu web y tus redes, y te mandamos un correo con 3 mejoras concretas, por orden de importancia. Lo preparamos con ayuda de IA y con lo que cualquiera puede ver de tu negocio en internet. Después, si quieres, lo comentas 15 minutos por teléfono con Astrid.</div></details>
+      <details><summary>¿Qué incluye el diagnóstico gratis?</summary><div class="a">Miramos lo que sale de tu negocio en Google, tu web y la parte pública de tus redes. Te mandamos un correo con 3 mejoras concretas, por orden de importancia. Si algo no lo podemos ver, te lo decimos. Lo hace nuestra IA de forma automática. Después, si quieres, lo comentas 15 minutos por teléfono o videollamada con Astrid.</div></details>
     </div>
   </div>
 </section>
@@ -575,8 +580,8 @@ footer{padding:70px 0 40px;font-size:14px;color:var(--soft)}
       <div>
         <span class="eyebrow" style="color:#fff">Empecemos</span>
         <h2 style="margin-top:18px">Empieza por saber <em class="s">qué cambiar.</em></h2>
-        <p class="lead">Miramos tu Google, tu web y tus redes, y te mandamos el diagnóstico al correo el mismo día. Si no te interesa seguir, no volvemos a escribirte.</p>
-        <div class="who"><img src="media/astrid.jpg" alt="" width="56" height="56"><p><b>La llamada es conmigo, Astrid.</b><br>El diagnóstico lo prepara mi equipo con ayuda de IA. Si quieres comentarlo, hablamos tú y yo.</p></div>
+        <p class="lead">Miramos tu Google, tu web y tus redes, y te mandamos el diagnóstico al correo el mismo día. Después no te escribimos más, salvo que nos contestes o marques la casilla de consejos.</p>
+        <div class="who"><img src="media/astrid.jpg" alt="" width="56" height="56"><p><b>La llamada es conmigo, Astrid.</b><br>El diagnóstico lo hace nuestra IA de forma automática. Si quieres comentarlo, hablamos tú y yo 15 minutos.</p></div>
       </div>
       <form id="form" data-diagnostico="portada" novalidate>
         <div class="row">
@@ -598,7 +603,8 @@ footer{padding:70px 0 40px;font-size:14px;color:var(--soft)}
         <label class="check"><input type="checkbox" name="publicidad"><span>Quiero recibir también consejos y ofertas por correo. Es opcional y me puedo dar de baja cuando quiera.</span></label>
         <p class="aviso" data-aviso role="alert" hidden></p>
         <button class="btn acc" type="submit">Pedir mi diagnóstico gratis</button>
-        <p class="legal">Responsable: Astrid Di Santi. Usamos tus datos para preparar el diagnóstico y enviártelo. Puedes pedir que los borremos en <a href="mailto:socialmedia@astriddisanti.com">socialmedia@astriddisanti.com</a>. Más detalles en la <a href="/privacidad.html">política de privacidad</a>.</p>
+        <p class="sin">No te pedimos teléfono ni tarjeta.</p>
+        <p class="legal">Responsable: Astrid Di Santi. Usamos tus datos para preparar el diagnóstico y enviártelo y, si marcas la casilla, para mandarte consejos y ofertas. Puedes pedir que los borremos en <a href="mailto:socialmedia@astriddisanti.com">socialmedia@astriddisanti.com</a>. Más detalles en la <a href="/privacidad.html">política de privacidad</a>.</p>
       </form>
     </div>
   </div></div>
@@ -629,7 +635,7 @@ footer{padding:70px 0 40px;font-size:14px;color:var(--soft)}
 const WA_NUMBER = "";
 const EMAIL = "socialmedia@astriddisanti.com";
 const waLink = (txt) => WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}` : `mailto:${EMAIL}?subject=${encodeURIComponent("Diagnóstico gratis")}&body=${encodeURIComponent(txt)}`;
-document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink("Hola, Astrid. Me gustaría saber más sobre Di Santi Social Media & IA.");if(WA_NUMBER){a.target="_blank";a.rel="noopener"}});
+document.querySelectorAll('[data-wa]').forEach(a=>{a.hidden=!WA_NUMBER;a.href=waLink("Hola, Astrid. Me gustaría saber más sobre Di Santi Social Media & IA.");if(WA_NUMBER){a.target="_blank";a.rel="noopener"}});
 
 /* Menú móvil */
 const burger=document.getElementById('burger'),menu=document.getElementById('menu');
@@ -699,7 +705,7 @@ function prices(){const f=sw.getAttribute('aria-checked')==='true';document.quer
 sw.addEventListener('click',()=>{sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')!=='true');prices()});prices();
 
 /* Elegir plan rellena el formulario */
-function bindPlans(){document.querySelectorAll('[data-plan]').forEach(a=>a.onclick=()=>{const s=document.querySelector('select[name=interes]');let o=[...s.options].find(x=>x.value.startsWith('Plan: '));if(!o){o=new Option('');s.add(o,0)}o.text=o.value='Plan: '+a.dataset.plan;s.value=o.value})}
+function bindPlans(){document.querySelectorAll('[data-plan]').forEach(a=>a.onclick=()=>{const s=document.querySelector('select[name=interes]');let o=[...s.options].find(x=>x.value.startsWith('Me interesa el plan '));if(!o){o=new Option('');s.add(o,0)}o.text=o.value='Me interesa el plan '+a.dataset.plan;s.value=o.value})}
 bindPlans();
 
 /* Burbuja de WhatsApp */
