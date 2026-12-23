@@ -705,7 +705,7 @@ function prices(){const f=sw.getAttribute('aria-checked')==='true';document.quer
 sw.addEventListener('click',()=>{sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')!=='true');prices()});prices();
 
 /* Elegir plan rellena el formulario */
-function bindPlans(){document.querySelectorAll('[data-plan]').forEach(a=>a.onclick=()=>{const s=document.querySelector('select[name=interes]');let o=[...s.options].find(x=>x.value.startsWith('Me interesa el plan '));if(!o){o=new Option('');s.add(o,0)}o.text=o.value='Me interesa el plan '+a.dataset.plan;s.value=o.value})}
+function bindPlans(){document.querySelectorAll('[data-plan]').forEach(a=>a.onclick=()=>{const s=document.querySelector('select[name=interes]');let o=[...s.options].find(x=>x.value.startsWith('Plan '));if(!o){o=new Option('');s.add(o,0)}o.text=o.value='Plan '+a.dataset.plan;s.value=o.value})}
 bindPlans();
 
 /* Burbuja de WhatsApp */
