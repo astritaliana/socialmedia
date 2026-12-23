@@ -30,7 +30,7 @@
       if (valor("nombre").length < 2) return error(f.nombre, "Dinos tu nombre, por favor.");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor("email"))) return error(f.email, "Revisa el correo: ahí te enviamos el diagnóstico.");
       if (valor("negocio").length < 2) return error(f.negocio, "Dinos cómo se llama tu negocio.");
-      if (valor("ciudad").length < 2) return error(f.ciudad, "Dinos en qué ciudad o barrio está, para encontrarlo en Google.");
+      if (valor("ciudad").length < 2) return error(f.ciudad, "Dinos en qué ciudad o barrio está, para poder encontrarlo.");
 
       const datos = {
         nombre: valor("nombre"), email: valor("email"), negocio: valor("negocio"), ciudad: valor("ciudad"),
