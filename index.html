@@ -258,11 +258,18 @@ form input:focus,form select:focus,form textarea:focus{outline:none;border-color
 form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 form .legal{font-size:12.5px;color:var(--mute);line-height:1.5}
 form .btn{justify-content:center}
+form .btn:disabled{opacity:.7;cursor:progress}
+form [aria-invalid=true]{border-color:#b3261e}
+form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.5}
+form .check input{flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;padding:0;accent-color:var(--accent)}
+form .aviso{color:#b3261e;font-size:14px;font-weight:500;line-height:1.5}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.gracias{background:#fff;color:var(--ink);border-radius:28px;padding:40px 32px;display:grid;gap:12px;outline:none}
 .or{display:flex;gap:10px;align-items:center;justify-content:center;font-size:14px;color:var(--mute)}
 
 /* quien responde */
 .who{display:flex;gap:14px;align-items:center;margin-top:30px;color:rgba(255,255,255,.9);font-size:15px;line-height:1.45}
-.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.who img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
 .who b{color:#fff;font-weight:600}
 footer{padding:70px 0 40px;font-size:14px;color:var(--soft)}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
@@ -341,7 +348,7 @@ footer{padding:70px 0 40px;font-size:14px;color:var(--soft)}
       <a href="#precios">Precios</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
-    <a class="btn acc" href="#contacto">Diagnóstico gratis</a>
+    <a class="btn acc" href="diagnostico/">Diagnóstico gratis</a>
     <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" id="burger"><span></span><span></span></button>
   </div>
 </header>
@@ -359,7 +366,7 @@ footer{padding:70px 0 40px;font-size:14px;color:var(--soft)}
       </h1>
       <p class="lead">Llevamos tus redes y tu web, y ponemos la IA a trabajar para ti. Tú dedicas tu tiempo a lo que de verdad hace crecer tu negocio (y a los tuyos).</p>
       <div class="hero-ctas">
-        <a class="btn acc" href="#contacto">Quiero mi diagnóstico gratis
+        <a class="btn acc" href="diagnostico/">Quiero mi diagnóstico gratis
           <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn ghost" href="#historia">Conócenos</a>
       </div>
@@ -555,8 +562,8 @@ footer{padding:70px 0 40px;font-size:14px;color:var(--soft)}
       <details><summary>¿Qué pasa si no me gusta lo que hacéis?</summary><div class="a">Antes de publicar nada te lo enseñamos y lo ajustamos. Y como no hay permanencia, si un mes no te convence, lo dejas. Preferimos ganarnos cada mes.</div></details>
       <details><summary>¿La IA va a hablar con mis clientes como un robot?</summary><div class="a">No. La entrenamos con tu forma de hablar y tus respuestas reales, y siempre deja paso a una persona cuando hace falta. Tú decides qué contesta sola y qué no.</div></details>
       <details><summary>¿Necesito saber de tecnología?</summary><div class="a">Nada. Te lo explicamos todo en palabras sencillas y te dejamos la parte técnica resuelta. Si quieres aprender, también te enseñamos.</div></details>
-      <details><summary>¿Cuánto tardáis en empezar?</summary><div class="a">El diagnóstico, en 48 horas. El Pack Arranque, en 7 días desde que nos pasas la información. Las redes, la semana siguiente a la reunión de inicio.</div></details>
-      <details><summary>¿Qué incluye el diagnóstico gratis?</summary><div class="a">Revisamos tu ficha de Google, tu web y tus redes, y te mandamos un resumen con 3 mejoras concretas. Después, si quieres, lo comentamos en 20 minutos. Sin compromiso.</div></details>
+      <details><summary>¿Cuánto tardáis en empezar?</summary><div class="a">El diagnóstico te llega el mismo día. El Pack Arranque, en 7 días desde que nos pasas la información. Las redes, la semana siguiente a la reunión de inicio.</div></details>
+      <details><summary>¿Qué incluye el diagnóstico gratis?</summary><div class="a">Revisamos tu ficha de Google, tu web y tus redes, y te mandamos un correo con 3 mejoras concretas, por orden de importancia. Lo preparamos con ayuda de IA y con lo que cualquiera puede ver de tu negocio en internet. Después, si quieres, lo comentas 15 minutos por teléfono con Astrid.</div></details>
     </div>
   </div>
 </section>
@@ -567,22 +574,31 @@ footer{padding:70px 0 40px;font-size:14px;color:var(--soft)}
     <div class="cta-grid">
       <div>
         <span class="eyebrow" style="color:#fff">Empecemos</span>
-        <h2 style="margin-top:18px">Cuéntanos de tu negocio. <em class="s">Te responde una persona.</em></h2>
-        <p class="lead">Te enviamos tu diagnóstico gratis en 48 horas laborables. Sin compromiso y sin llamadas pesadas: si no te interesa, no volvemos a escribirte.</p>
-        <div class="who"><img src="media/astrid.jpg" alt="" width="56" height="56"><p><b>Te contesto yo, Astrid.</b><br>Nada de centralitas ni respuestas automáticas de relleno.</p></div>
+        <h2 style="margin-top:18px">Empieza por saber <em class="s">qué cambiar.</em></h2>
+        <p class="lead">Miramos tu Google, tu web y tus redes, y te mandamos el diagnóstico al correo el mismo día. Si no te interesa seguir, no volvemos a escribirte.</p>
+        <div class="who"><img src="media/astrid.jpg" alt="" width="56" height="56"><p><b>La llamada es conmigo, Astrid.</b><br>El diagnóstico lo prepara mi equipo con ayuda de IA. Si quieres comentarlo, hablamos tú y yo.</p></div>
       </div>
-      <form id="form" novalidate>
+      <form id="form" data-diagnostico="portada" novalidate>
         <div class="row">
-          <label>Tu nombre<input name="nombre" required autocomplete="name" placeholder="Ana"></label>
-          <label>Tu negocio<input name="negocio" required placeholder="Peluquería Ana"></label>
+          <label>Tu nombre<input name="nombre" required maxlength="60" autocomplete="given-name" placeholder="Ana"></label>
+          <label>Tu correo<input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="ana@correo.com"></label>
         </div>
-        <label>Web o Instagram (si tienes)<input name="web" placeholder="@peluqueriaana"></label>
-        <label>¿Qué te gustaría mejorar?
-          <select name="interes"><option>Mis redes sociales</option><option>Mi web o mi ficha de Google</option><option>Responder mejor por WhatsApp</option><option>Usar la IA en mi día a día</option><option>Todavía no lo sé, quiero el diagnóstico</option></select>
+        <div class="row">
+          <label>Tu negocio<input name="negocio" required maxlength="80" autocomplete="organization" placeholder="Peluquería Ana"></label>
+          <label>Ciudad o barrio<input name="ciudad" required maxlength="60" autocomplete="address-level2" placeholder="Vicálvaro, Madrid"></label>
+        </div>
+        <div class="row">
+          <label>Web (si tienes)<input name="web" maxlength="150" inputmode="url" autocapitalize="none" placeholder="peluqueriaana.es"></label>
+          <label>Instagram (si tienes)<input name="instagram" maxlength="80" autocapitalize="none" placeholder="@peluqueriaana"></label>
+        </div>
+        <label>¿Qué te gustaría mejorar primero?
+          <select name="interes"><option>Todavía no lo sé</option><option>Mis redes sociales</option><option>Mi web</option><option>Que me encuentren en Google</option><option>Responder mejor por WhatsApp</option><option>Usar la IA en mi día a día</option></select>
         </label>
-        <p class="legal">Usaremos estos datos solo para responderte. Responsable: Astrid Di Santi. Puedes pedir que los borremos escribiendo a socialmedia@astriddisanti.com. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
-        <button class="btn acc" type="submit" id="send">Enviar por WhatsApp</button>
-        <div class="or">o escríbenos a <a href="mailto:socialmedia@astriddisanti.com">socialmedia@astriddisanti.com</a></div>
+        <div class="trampa" aria-hidden="true"><label>No rellenar<input name="ref_interna" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="publicidad"><span>Quiero recibir también consejos y ofertas por correo. Es opcional y me puedo dar de baja cuando quiera.</span></label>
+        <p class="aviso" data-aviso role="alert" hidden></p>
+        <button class="btn acc" type="submit">Pedir mi diagnóstico gratis</button>
+        <p class="legal">Responsable: Astrid Di Santi. Usamos tus datos para preparar el diagnóstico y enviártelo. Puedes pedir que los borremos en <a href="mailto:socialmedia@astriddisanti.com">socialmedia@astriddisanti.com</a>. Más detalles en la <a href="/privacidad.html">política de privacidad</a>.</p>
       </form>
     </div>
   </div></div>
@@ -614,7 +630,6 @@ const WA_NUMBER = "";
 const EMAIL = "socialmedia@astriddisanti.com";
 const waLink = (txt) => WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}` : `mailto:${EMAIL}?subject=${encodeURIComponent("Diagnóstico gratis")}&body=${encodeURIComponent(txt)}`;
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink("Hola, Astrid. Me gustaría saber más sobre Di Santi Social Media & IA.");if(WA_NUMBER){a.target="_blank";a.rel="noopener"}});
-if(!WA_NUMBER){document.getElementById('send').textContent="Enviar";}
 
 /* Menú móvil */
 const burger=document.getElementById('burger'),menu=document.getElementById('menu');
@@ -687,13 +702,9 @@ sw.addEventListener('click',()=>{sw.setAttribute('aria-checked',sw.getAttribute(
 function bindPlans(){document.querySelectorAll('[data-plan]').forEach(a=>a.onclick=()=>{const s=document.querySelector('select[name=interes]');let o=[...s.options].find(x=>x.value.startsWith('Plan: '));if(!o){o=new Option('');s.add(o,0)}o.text=o.value='Plan: '+a.dataset.plan;s.value=o.value})}
 bindPlans();
 
-/* Formulario: abre WhatsApp o correo con el mensaje preparado */
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.nombre.value.trim()||!f.negocio.value.trim()){(f.nombre.value.trim()?f.negocio:f.nombre).focus();return}
- const txt=`Hola, soy ${f.nombre.value.trim()}, de ${f.negocio.value.trim()}${f.web.value.trim()?' ('+f.web.value.trim()+')':''}. Me gustaría el diagnóstico gratis. Me interesa: ${f.interes.value}.`;
- location.href=waLink(txt)});
-
 /* Burbuja de WhatsApp */
 setTimeout(()=>document.querySelector('.wa').classList.add('hello'),4000);setTimeout(()=>document.querySelector('.wa').classList.remove('hello'),11000);
 </script>
+<script src="diagnostico.js"></script>
 </body>
 </html>
